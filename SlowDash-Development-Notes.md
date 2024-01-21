@@ -1,6 +1,3 @@
-SlowDash Development Notes
-==========================
-
 ## Status
 #### Data visualization is almost done
 - Layout is a big to-do item for the future.
