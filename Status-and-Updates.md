@@ -11,9 +11,9 @@
 
 ## Updates
 #### 2024-01-20 User module threading 
-Two call-back functions in user module are added:
-- `loop()` function: if this function is defined, a thread is created and this function is called repeatedly.
-- `run()` and `halt()`: if both are defined, a thread is created, and `run()` is called after `initialize()`, and `halt()` is called before `finalize()`. When `halt()` is called, the `run()` function must exit as soon as possible.
+Two call-back functions in the user module are added:
+- `loop()` function: if this function is defined, a thread is created, and this function is called repeatedly.
+- `run()` and `halt()`: if both are defined, a thread is created, and `run()` is called after `initialize()`. When `halt()` is called, the `run()` function must exit as soon as possible. `finalize()` will be called afterward.
 
 These two cannot be used at the same time.
 
