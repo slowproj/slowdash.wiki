@@ -1,0 +1,23 @@
+SlowDash Development Notes
+==========================
+
+## Status
+#### Data visualization is almost done
+- Layout is a big to-do item for the future.
+
+#### Controls partly working
+- Currently only simple HTML forms. More will be added.
+
+#### Analysis parts are experimental
+- The `SlowPy` package will be largely restructured.
+- Data functors are at a design stage.
+
+## Updates
+#### 2024-01-20 User module threading 
+Two call-back functions in user module are added:
+- `loop()` function: if this function is defined, a thread is created and this function is called repeatedly.
+- `run()` and `halt()`: if both are defined, a thread is created, and `run()` is called after `initialize()`, and `halt()` is called before `finalize()`. When `halt()` is called, the `run()` function must exit as soon as possible.
+
+These two cannot be used at the same time.
+
+#### 2024-01-14 2401 Nisqually Release
