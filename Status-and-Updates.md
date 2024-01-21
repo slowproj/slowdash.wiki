@@ -15,6 +15,6 @@ Two call-back functions in the user module are added:
 - `loop()` function: if this function is defined, a thread is created, and this function is called repeatedly.
 - `run()` and `halt()`: if both are defined, a thread is created, and `run()` is called after `initialize()`. When `halt()` is called, the `run()` function must exit as soon as possible. `finalize()` will be called afterward.
 
-These two cannot be used at the same time. See [documentation](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading) for more details.
+These two cannot be used at the same time. See [Pages document](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading) for more details.
 
 #### 2024-01-14 "2401 Nisqually" Release
