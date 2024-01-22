@@ -1,5 +1,5 @@
 ## Status
-#### Data visualization is almost done
+#### Data visualization is almost completed
 - Layout is a big to-do item for the future.
 
 #### Controls partly working
