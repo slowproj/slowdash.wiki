@@ -17,10 +17,10 @@ git clone github.com/slowproj/slowdash.git --recurse-submodules
 cd slowdash
 docker build -t slowdash .
 ```
-The container launches `slowdash --port=80` at the `/project` directory. To run this, bind the port and volume:
+The container launches `slowdash --port=18881` at the `/project` directory. To run this, bind the port and volume:
 ```
 cd PATH/TO/SLOWDASH/PROJECT
-docker run -p 18881:80 -v $(pwd):/project slowdash 
+docker run -p 18881:18881 -v $(pwd):/project slowdash 
 ```
 
 #### 2024-01-20 User module threading 
