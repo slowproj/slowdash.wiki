@@ -20,7 +20,7 @@ docker build -t slowdash .
 The container launches `slowdash --port=80` at the `/project` directory. To run this, bind the port and volume:
 ```
 cd PATH/TO/SLOWDASH/PROJECT
-docker run --rm -p 18881:80 -v $(pwd):/project slowdash 
+docker run -p 18881:80 -v $(pwd):/project slowdash 
 ```
 
 #### 2024-01-20 User module threading 
