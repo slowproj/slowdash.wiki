@@ -30,7 +30,7 @@ Two call-back functions in the user module are added:
 
 These two cannot be used at the same time. See [Pages document](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading) for more details.
 
-#### 2024-01-14 "2401 Nisqually" Release
+### 2024-01-14 "2401 Nisqually" Release
 - data browser mostly working (except for custom layout)
 - well-tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
 - controls are primitive, subject to large changes in the future release
