@@ -10,6 +10,9 @@
 - Data functors are at a design stage.
 
 ## Updates
+#### 2024-01-29 Bugfix on screenshot (Tag: 240129)
+- screenshot did not include legend, fixed
+
 #### 2024-01-22 Dockerfile
 To build a docker image,
 ```
