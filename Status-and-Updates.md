@@ -10,6 +10,11 @@
 - Data functors are at a design stage.
 
 ## Updates
+### 2024-02-13 "2402 Nisqually" Release
+
+#### 2402-02-13 Bugfix on DateTime handling in SQL (Tag: 240213)
+- if DateTime type was used for timestamps (instead of UNIX time), query failed and no data was returned, fixed
+
 #### 2024-01-29 Bugfix on screenshot (Tag: 240129)
 - screenshot did not include legend, fixed
 
