@@ -13,10 +13,11 @@
 ### 2024-02-13 "2402 Nisqually" Release
 
 #### 2402-02-13 Bugfix on DateTime handling in SQL (Tag: 240213)
-- if DateTime type was used for timestamps (instead of UNIX time), query failed and no data was returned, fixed
+- If DateTime type was used for timestamps (instead of UNIX time), query failed and no data was returned, fixed
+- Also: Implemented "retries" on connecting to SQL-DB and CouchDB, necessary for use on docker-compose etc.
 
 #### 2024-01-29 Bugfix on screenshot (Tag: 240129)
-- screenshot did not include legend, fixed
+- Screenshot did not include legend, fixed
 
 #### 2024-01-22 Dockerfile
 To build a docker image,
@@ -39,7 +40,7 @@ Two call-back functions in the user module are added:
 These two cannot be used at the same time. See [Pages document](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading) for more details.
 
 ### 2024-01-14 "2401 Nisqually" Release
-- data visualization is mostly working (except for custom layout)
-- tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
-- controls are primitive, subject to large changes in the future releases
-- all the analysis-related functions are experimental (SlowPy and Data Functors)
+- Data visualization is mostly working (except for custom layout)
+- Tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
+- Controls are primitive, subject to large changes in the future releases
+- All the analysis-related functions are experimental (SlowPy and Data Functors)
