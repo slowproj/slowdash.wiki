@@ -10,6 +10,8 @@
 - Data functors are at a design stage.
 
 ## Updates
+#### 2402-02-24 SlowEdit: options to set key bindings (VSCode/Vim/Emacs)
+
 ### 2024-02-13 "2402 Nisqually" Release
 
 #### 2402-02-13 Bugfix on DateTime handling in SQL (Tag: 240213)
