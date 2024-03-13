@@ -11,7 +11,7 @@
 
 ## Updates
 #### 2024-03-02 Substitutions in SlowdashProject.yaml
-The syntax is basically the same as the one in docker-compose:
+The syntax is basically the same as docker-compose:
 - `${VARIABLE}` for substitution with environmental variable
   - `${VARIABLE:-DEFAULT}` with default when the variable is undefined or the value is empty
   - `${VARIABLE-DEFAULT}` with default when the variable is undefined
