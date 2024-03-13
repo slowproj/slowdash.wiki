@@ -10,7 +10,25 @@
 - Data functors are at a design stage.
 
 ## Updates
-#### 2402-02-24 SlowEdit: options to set key bindings (VSCode/Vim/Emacs)
+#### 2024-03-02 Substitutions in SlowdashProject.yaml
+The syntax is basically the same as the one in docker-compose:
+- `${VARIABLE}` for substitution with environmental variable
+  - `${VARIABLE:-DEFAULT}` with default when the variable is undefined or the value is empty
+  - `${VARIABLE-DEFAULT}` with default when the variable is undefined
+- `$(COMMAND)` for substitution with shell command execution result
+- `$$` for literal `$`
+- `environment` entry to define variables, either as a dict or an array
+
+Example:
+```
+  environment:
+    - BASE=${HOME:-/home/slow}/project
+    - DB=sqlite:///${BASE}/SlowStore.db
+  data_source:
+    url: ${DB}
+```
+
+#### 2024-02-24 SlowEdit: options to set key bindings (VSCode/Vim/Emacs)
 
 ### 2024-02-13 "2402 Nisqually" Release
 
