@@ -10,6 +10,9 @@
 - Data functors are at a design stage.
 
 ## Updates
+#### 2024-04-11 Config File Manager (SlowFile)
+- creating, uploading, deleting, and editing files under the user project configuration directory
+
 #### 2024-03-02 Substitutions in SlowdashProject.yaml
 The syntax is basically the same as docker-compose:
 - `${VARIABLE}` for substitution with environmental variable
