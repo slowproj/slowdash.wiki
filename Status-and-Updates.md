@@ -9,7 +9,10 @@
 - The `SlowPy` package will be largely restructured.
 - Data functors are at a design stage.
 
+
 ## Updates
+#### 2024-04-17 Auto-Cruise Planner (SlowPlan)
+
 #### 2024-04-11 Config File Manager (SlowFile)
 - creating, uploading, deleting, and editing files under the user project configuration directory
 
