@@ -13,6 +13,11 @@
 ## Updates
 #### 2024-04-17 Auto-Cruise Planner (SlowPlan)
 
+#### 2024-05-05 Improved `docker-compose.yaml` in ExampleProjects
+- integrated `generate-testdata.py`
+- added Test_PostgreSQL and Test_InfluxDB2
+- for PostgreSQL, SQLite, InfluxDB2, and Redis, just running `docker-compose up` will do everything
+
 #### 2024-04-11 Config File Manager (SlowFile)
 - creating, uploading, deleting, and editing files under the user project configuration directory
 
