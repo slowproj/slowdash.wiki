@@ -11,7 +11,7 @@
 
 
 ## Updates
-#### 2024-05-06 Project configuration by environmental variables (`instead of SlowdashProject.yaml`)
+#### 2024-05-06 Project configuration by environment variables (instead of `SlowdashProject.yaml`)
 - Environmental variables used when `SlowdashProject.yaml` does not exist:
   - `SLOWDASH_INIT_DATASOURCE_URL`: data source URL
   - `SLOWDASH_INIT_TIMESERIES_SCHEMA`: time-series schema for the data source given above
