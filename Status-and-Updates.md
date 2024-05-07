@@ -89,6 +89,6 @@ These two cannot be used simultaneously. For more details, see the [Pages docume
 
 ### 2024-01-14 "2401 Nisqually" Release
 - Data visualization is mostly working (except for custom layout)
-- Tested back-end bindings including: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
+- Tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
 - Controls are primitive, subject to large changes in the future releases
 - All the analysis-related functions are experimental (SlowPy and Data Functors)
