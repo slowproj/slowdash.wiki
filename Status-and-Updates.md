@@ -29,8 +29,8 @@ services:
 ```
 
 #### 2024-05-05 Improved `docker-compose.yaml` in ExampleProjects
-- `SlowdashProject.yaml` can handle different DB hosts between docker-compose and bare-metal
-- Docker compose includes test data generation with `generate-testdata.py`, using SlowPy in the SlowDash image
+- `SlowdashProject.yaml` can handle different DB host settings between docker-compose and bare-metal
+- Example docker-compose includes test data generation with `generate-testdata.py`, using SlowPy in the SlowDash image
 - for PostgreSQL, SQLite, InfluxDB2, and Redis, just running `docker-compose up` will do everything
 
 #### 2024-04-17 Auto-Cruise Planner (SlowPlan)
