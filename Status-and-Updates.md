@@ -11,6 +11,23 @@
 
 
 ## Updates
+#### 2024-05-06 Project configuration by environmental variables (`instead of SlowdashProject.yaml`)
+- Environmental variables used when `SlowdashProject.yaml` does not exist:
+  - `SLOWDASH_INIT_DATASOURCE_URL`: data source URL
+  - `SLOWDASH_INIT_TIMESERIES_SCHEMA`: time-series schema for the data source given above
+- This will allow a docker-only quick start if a data source already exists. An example of `docker-compose.yaml`
+```
+version: '3'
+services:
+  slowdash:
+    image: slowdash
+    ports:
+      - "18881:18881"
+    environment:
+      - SLOWDASH_INIT_DATASOURCE_URL=postgresql://postgres:postgres@POSTGRESQL_HOST:5432/SlowTestData
+      - SLOWDASH_INIT_TIMESERIES_SCHEMA=slowpy_ts[channel]@timestamp(unix)=value
+```
+
 #### 2024-05-05 Improved `docker-compose.yaml` in ExampleProjects
 - `SlowdashProject.yaml` can handle different DB hosts between docker-compose and bare-metal
 - Docker compose includes test data generation with `generate-testdata.py`, using SlowPy in the SlowDash image
@@ -44,7 +61,7 @@ Example:
 ### 2024-02-13 "2402 Nisqually" Release
 
 #### 2402-02-13 Bugfix on DateTime handling in SQL (Tag: 240213)
-- If DateTime type was used for timestamps (instead of UNIX time), query failed and no data was returned, fixed
+- If DateTime type was used for timestamps (instead of UNIX time), the query failed, and no data was returned, fixed
 - Also: Implemented "retries" on connecting to SQL-DB and CouchDB, necessary for use on docker-compose etc.
 
 #### 2024-01-29 Bugfix on screenshot (Tag: 240129)
@@ -68,10 +85,10 @@ Two call-back functions in the user module are added:
 - `loop()` function: if this function is defined, a thread is created, and this function is called repeatedly.
 - `run()` and `halt()`: if both are defined, a thread is created, and `run()` is called after `initialize()`. When `halt()` is called, the `run()` function must exit as soon as possible. `finalize()` will be called afterward.
 
-These two cannot be used at the same time. See [Pages document](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading) for more details.
+These two cannot be used simultaneously. For more details, see the [Pages document](https://slowproj.github.io/slowdash/UserModule.html#user-module-threading).
 
 ### 2024-01-14 "2401 Nisqually" Release
 - Data visualization is mostly working (except for custom layout)
-- Tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
+- Tested back-end bindings including: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
 - Controls are primitive, subject to large changes in the future releases
 - All the analysis-related functions are experimental (SlowPy and Data Functors)
