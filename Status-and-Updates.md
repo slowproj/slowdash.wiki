@@ -15,7 +15,7 @@
 - Environmental variables used when `SlowdashProject.yaml` does not exist:
   - `SLOWDASH_INIT_DATASOURCE_URL`: data source URL
   - `SLOWDASH_INIT_TIMESERIES_SCHEMA`: time-series schema for the data source given above
-- This will allow a docker-only quick start if a data source already exists. An example of `docker-compose.yaml`
+- This will allow a docker-only quick start if a data source already exists. An example of `docker-compose.yaml`:
 ```
 version: '3'
 services:
