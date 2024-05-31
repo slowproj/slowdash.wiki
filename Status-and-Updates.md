@@ -11,6 +11,9 @@
 
 
 ## Updates
+#### 2024-05-31 User module callback function names are changed to have a prefix of `_`
+- for example, previous `initialize()` is now `_initialize()`
+
 #### 2024-05-30 Options to allow Python file uploading, program argument to select Slowdash configuration file
 - Program option `--project-file=FILENAME` specifies the Slowdash configuration file (default `SlowdashProject.yaml`).
 - In the configuration file, setting `system/our_security_is_perfect` to `true` will allow file uploading of any type, including Python.
