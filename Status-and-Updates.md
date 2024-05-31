@@ -11,7 +11,7 @@
 
 
 ## Updates
-#### 2024-05-31 User module callback function names are changed to have a prefix of `_`
+#### 2024-05-31 &#x2757; User module callback function names are changed to have a prefix of `_`
 - for example, previous `initialize()` is now `_initialize()`
 - this is to avoid possible conflicts with user-defined functions
 
