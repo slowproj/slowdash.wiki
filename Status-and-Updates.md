@@ -3,14 +3,16 @@
 - Layout is a big to-do item for the future.
 
 #### Controls partly working
-- Currently only simple HTML forms. More will be added.
+- Basic structure has been made. More will be added.
 
 #### Analysis parts are experimental
-- The `SlowPy` package will be largely restructured.
+- The analysis part of the `SlowPy` library will be largely restructured.
 - Data functors are at a design stage.
 
-
 ## Updates
+#### 2024-06-30 Controls Scripting with SlowPy
+- see documentation, [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
+
 #### 2024-05-31 &#x2757; User module callback function names are changed to have a prefix of `_`
 - for example, previous `initialize()` is now `_initialize()`
 - this is to avoid possible conflicts with user-defined functions
