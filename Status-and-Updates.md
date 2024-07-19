@@ -10,6 +10,11 @@
 - Data functors are at a design stage.
 
 ## Updates
+### 2024-07-18 "2407 Snoqualimie" Release
+Major changes since 2402 Nisqually are:
+- Controls script: [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
+- Container support (file manager, Dash-Start, Configuration by environmental variables, etc.)
+
 #### 2024-06-30 Controls Scripting with SlowPy
 - see documentation, [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
 
