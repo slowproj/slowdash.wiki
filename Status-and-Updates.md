@@ -13,7 +13,13 @@
 ### 2024-07-18 "2407 Snoqualmie" Release
 Major changes since 2402 Nisqually are:
 - Controls script: [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
-- Container support (file manager, Dash-Start, Configuration by environmental variables, etc.)
+- User module threading
+- Container support 
+  - `Dockerfile` and docker images on DockerHub and GHCR
+  - File manager on browser
+  - Parameter substitutions in `SlowdashProject.yaml`
+  - Configuration by environmental variables
+  - Dash-Start
 
 #### 2024-06-30 Controls Scripting with SlowPy
 - see documentation, [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
