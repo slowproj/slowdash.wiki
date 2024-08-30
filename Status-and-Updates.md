@@ -10,7 +10,7 @@
 - Data functors are at a design stage.
 
 ## Updates
-#### 2024-08-30 telnet and HTTP protocols in SlowPy/Control 
+#### 2024-08-30 HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
 
 ### 2024-07-18 "2407 Snoqualmie" Release
 Major changes since 2402 Nisqually are:
