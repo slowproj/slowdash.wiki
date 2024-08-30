@@ -16,7 +16,7 @@
 - SCPI: previous `ControlSystem.ethernet(host, port).scpi(cmd).get()` is now `ControlSystem.ethernet(host, port).scpi().command(cmd).get()`
 
 #### 2024-08-28 SlowTask dynamic loading
-- Files under `config` with a name like `slowtask-*.py` will be automatically scanned (without loading), triggered by browser reloading of the SlowHome page.
+- Files under `config` with a name like `slowtask-*.py` will be automatically listed (without loading). Scanning is triggered by browser reloading of the SlowHome page.
 - Clicking `start` will load the file. For auto-loading, the task must be listed in the `SlowdashProject.yaml` config file.
  
 ### 2024-07-18 "2407 Snoqualmie" Release
