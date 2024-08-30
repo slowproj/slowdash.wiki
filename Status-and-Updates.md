@@ -10,7 +10,7 @@
 - Data functors are at a design stage.
 
 ## Updates
-#### 2024-08-30 HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
+#### 2024-08-30 &#x2757; HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
 - HTTP: `ControlSystem.http(url).path(path).get()`, or `ControlSystem.http(url).path(path).json().get()`
 - Telnet: `ControlSystem.ethernet(host, port).telnet(prompt, line_terminator).command(cmd).get()`
 - SCPI: previous `ControlSystem.ethernet(host, port).scpi(cmd).get()` is now `ControlSystem.ethernet(host, port).scpi().command(cmd).get()`
