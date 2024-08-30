@@ -17,7 +17,8 @@
 
 #### 2024-08-28 SlowTask dynamic loading
 - Files under `config` with a name like `slowtask-*.py` will be automatically scanned (without loading), triggered by browser reloading of the SlowHome page.
-
+- Clicking `start` will load the file. For auto-loading, the task must be listed in the `SlowdashProject.yaml` config file.
+ 
 ### 2024-07-18 "2407 Snoqualmie" Release
 Major changes since 2402 Nisqually are:
 - Controls script: [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
