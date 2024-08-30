@@ -12,8 +12,8 @@
 ## Updates
 #### 2024-08-30 HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
 - HTTP: `ControlSystem.http(url).path(path).get()`, or `ControlSystem.http(url).path(path).json().get()`
-- Telnet: `ControlSystem.ethernet(...).telnet(prompt, line_terminator).command(cmd).get()`
-- SCPI: previous `ControlSystem.ethernet(...).scpi(cmd).get()` is now `ControlSystem.ethernet(...).scpi().command(cmd).get()`
+- Telnet: `ControlSystem.ethernet(host, port).telnet(prompt, line_terminator).command(cmd).get()`
+- SCPI: previous `ControlSystem.ethernet(host, port).scpi(cmd).get()` is now `ControlSystem.ethernet(host, port).scpi().command(cmd).get()`
 
 ### 2024-07-18 "2407 Snoqualmie" Release
 Major changes since 2402 Nisqually are:
