@@ -10,6 +10,11 @@
 - Data functors are at a design stage.
 
 ## Updates
+#### 2024-08-30 Slowdash node in SlowPy controls
+- For controlling Slowdash servers from SlowPy scripts
+- `ControlSystem.http(url).slowdash()` to create a node
+- Implements `ping()`, `config()`, `channels()`, `data(channels,length=3600)`, and `config_file(name)` subnodes
+
 #### 2024-08-30 &#x2757; HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
 - HTTP: `ControlSystem.http(url).path(path).get()`, or `ControlSystem.http(url).path(path).json().get()`
 - Telnet: `ControlSystem.ethernet(host, port).telnet(prompt, line_terminator).command(cmd).get()`
