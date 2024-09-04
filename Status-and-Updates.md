@@ -15,10 +15,10 @@
 - `ControlSystem.http(url).slowdash()` to create a node
 - Implements `ping()`, `config()`, `channels()`, `data(channels,length=3600)`, and `config_file(name)` subnodes
 
-#### 2024-08-30 &#x2757; HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
+#### 2024-08-30 HTTP and Telnet protocols in SlowPy/Control, SCPI interface modified
 - HTTP: `ControlSystem.http(url).path(path).get()`, or `ControlSystem.http(url).path(path).json().get()`
 - Telnet: `ControlSystem.ethernet(host, port).telnet(prompt, line_terminator).command(cmd).get()`
-- SCPI: previous `ControlSystem.ethernet(host, port).scpi(cmd).get()` is now `ControlSystem.ethernet(host, port).scpi().command(cmd).get()`
+- &#x2757; SCPI: previous `ControlSystem.ethernet(host, port).scpi(cmd).get()` is now `ControlSystem.ethernet(host, port).scpi().command(cmd).get()`
 
 #### 2024-08-28 SlowTask dynamic loading
 - Files under `config` with a name like `slowtask-*.py` will be automatically listed (without loading). Scanning is triggered by browser reloading of the SlowHome page.
@@ -38,8 +38,8 @@ Major changes since 2402 Nisqually are:
 #### 2024-06-30 Controls Scripting with SlowPy
 - see documentation, [Controls section](https://slowproj.github.io/slowdash/ControlsScript.html)
 
-#### 2024-05-31 &#x2757; User module callback function names are changed to have a prefix of `_`
-- for example, previous `initialize()` is now `_initialize()`
+#### 2024-05-31 User module callback function names are changed to have a prefix of `_`
+- &#x2757; for example, previous `initialize()` is now `_initialize()`
 - this is to avoid possible conflicts with user-defined functions
 
 #### 2024-05-30 Options to allow Python file uploading, program argument to select Slowdash configuration file
