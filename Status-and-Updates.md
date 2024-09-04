@@ -10,7 +10,7 @@
 - Data functors are at a design stage.
 
 ## Updates
-#### 2024-08-30 Slowdash node in SlowPy controls
+#### 2024-09-04 Slowdash node in SlowPy controls
 - For controlling Slowdash servers from SlowPy scripts
 - `ControlSystem.http(url).slowdash()` to create a node
 - Implements `ping()`, `config()`, `channels()`, `data(channels,length=3600)`, and `config_file(name)` subnodes
