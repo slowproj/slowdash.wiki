@@ -13,6 +13,8 @@
 ## Known Bugs
 - The time-series scatter plot is incorrect if the data points of the two input time-series are not aligned. This will be fixed when the data analysis/transform framework is implemented.
 
+- Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
+
 ## Updates
 #### 2024-09-04 Slowdash node in SlowPy controls
 - For controlling Slowdash servers from SlowPy scripts
