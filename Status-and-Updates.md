@@ -11,7 +11,7 @@
 - Data transform (data functors) is at a design stage.
 
 ## Known Bugs
-- The time-series scatter plot is incorrect if the two time-series data points are not aligned. This will be fixed when the data analysis/transform framework is implemented.
+- The time-series scatter plot is incorrect if the data points of the two input time-series are not aligned. This will be fixed when the data analysis/transform framework is implemented.
 
 ## Updates
 #### 2024-09-04 Slowdash node in SlowPy controls
