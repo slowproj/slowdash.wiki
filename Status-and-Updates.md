@@ -1,13 +1,17 @@
 ## Status
 #### Data visualization is almost completed
 - Layout is a big to-do item for the future.
+- Maybe a graphical design tool for the Canvas (schematic view) will be added.
 
 #### Controls partly working
 - Basic structure has been made. More will be added.
 
 #### Analysis parts are experimental
 - The analysis part of the `SlowPy` library will be largely restructured.
-- Data functors are at a design stage.
+- Data transform (data functors) is at a design stage.
+
+## Known Bugs
+- The time-series scatter plot is incorrect if the two time-series data points are not aligned. This will be fixed when the data analysis/transform framework is implemented.
 
 ## Updates
 #### 2024-09-04 Slowdash node in SlowPy controls
