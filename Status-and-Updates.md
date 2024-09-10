@@ -29,6 +29,8 @@ class MyModule(Module):
     super().__init__(clock)
     self.a = reg()
     self.b = reg()
+    self.a <= 'A'
+    self.b <= 'B"
 
   @always
   def swap(self):
