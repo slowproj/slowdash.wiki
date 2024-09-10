@@ -25,7 +25,8 @@
 from slowpy.control.hdl import *
 
 class MyModule(Module):
-  def __init__(self):
+  def __init__(self, clock):
+    super().__init__(clock)
     self.a = reg()
     self.b = reg()
 
