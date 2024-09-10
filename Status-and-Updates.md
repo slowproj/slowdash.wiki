@@ -16,6 +16,26 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
 
 ## Updates
+#### 2024-09-10 SlowPy LabJack plugin
+- currently supports U12 Analog In/Out and Digital In/Out
+
+#### 2024-09-09 SlowPy-HDL (experimental)
+- Verilog-style scripting for SlowPy/Control:
+```
+from slowpy.control.hdl import *
+
+class MyModule(Module):
+  def __init__(self):
+    self.a = reg()
+    self.b = reg()
+
+  @always
+  def swap(self):
+    self.a <= self.b
+    self.b <= self.a
+```
+Here the "registers" can be bound to any SlowPy control node variables. See examples of `slowdash/lib/test/test-hdl-*.py`
+
 #### 2024-09-04 Slowdash node in SlowPy controls
 - For controlling Slowdash servers from SlowPy scripts
 - `ControlSystem.http(url).slowdash()` to create a node
