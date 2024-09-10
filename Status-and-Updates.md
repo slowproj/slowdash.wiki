@@ -30,7 +30,7 @@ class MyModule(Module):
     self.a = reg()
     self.b = reg()
     self.a <= 'A'
-    self.b <= 'B"
+    self.b <= 'B'
 
   @always
   def swap(self):
