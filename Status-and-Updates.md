@@ -20,24 +20,8 @@
 - currently supports U12 Analog In/Out and Digital In/Out
 
 #### 2024-09-09 SlowPy-HDL (experimental)
-- Verilog-style scripting for SlowPy/Control:
-```
-from slowpy.control.hdl import *
-
-class MyModule(Module):
-  def __init__(self, clock):
-    super().__init__(clock)
-    self.a = reg()
-    self.b = reg()
-    self.a <= 'A'
-    self.b <= 'B'
-
-  @always
-  def swap(self):
-    self.a <= self.b
-    self.b <= self.a
-```
-Here the "registers" can be bound to any SlowPy control node variables. See examples of `slowdash/lib/test/test-hdl-*.py`
+- Verilog-style scripting for SlowPy/Control
+- see documentation, [SlowPy HDL section](https://slowproj.github.io/slowdash/SlowHDL.html)
 
 #### 2024-09-04 Slowdash node in SlowPy controls
 - For controlling Slowdash servers from SlowPy scripts
