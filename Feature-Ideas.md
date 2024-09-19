@@ -1,6 +1,10 @@
 ### Application Packages
 #### Goal
-- Provide a read-to-use package including project setting, control scripts and plots
+- Ready-to-use packages including project setting, control scripts and plots
+#### Problems
+- How to apply application-specific configurations
+- How to compile C++ programs
+- How to bundle vendor libraries
 
 ### SCPI SlowDash
 #### Goal
@@ -17,6 +21,7 @@
 - Also access to the data (photo etc) is easier
 #### Implementation
 - In database tables, store file path instead of storing blob
+- Store files in directories organized by channels and then timestamps
 
 ### Measurement Archive
 
