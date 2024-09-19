@@ -16,6 +16,10 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
 
 ## Updates
+#### 2024-09-18 SlowDash Watch-Dog (SlowDog)
+- SlowDog sends HTTP requests to the SlowDash server periodically, and if it does not receive a reply before timeout, the dog kills the server and restarts another one.
+- Use `--slowdog` option to `slowdash` to enable this. This is already enabled for the Docker container.
+
 #### 2024-09-10 SlowPy LabJack plugin
 - currently supports U12 Analog In/Out and Digital In/Out
 
