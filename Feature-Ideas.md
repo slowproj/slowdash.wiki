@@ -6,7 +6,7 @@
 ## Period Table
 #### Goal
 - Select a time range using a run number, measurement campaign, etc.
-- Possible integration to (user) run tables
+- Possible integration with (user) run tables
 #### Implementation
 - User query/list to get the time ranges?
 
