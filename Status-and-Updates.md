@@ -27,6 +27,7 @@ Major changes since 2407 Snoqualmie are:
 - SlowPy-HDL: HDL-like control logic in Python
 - SlowTask auto-loading
 - Jupyter integration
+- MySQL support
 - Watchdog (SlowDash "freeze" detection and auto restarting)
 
 #### 2024-11-14 Jupyter plugin
