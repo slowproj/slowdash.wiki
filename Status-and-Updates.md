@@ -16,6 +16,42 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
 
 ## Updates
+
+### 2024-11-14 "2411 Skykomish" Release
+Major changes since 2407 Snoqualmie are:
+- More SlowPy Control components:
+  - HTTP, Telnet, VISA
+  - SlowDash as a control variable
+  - DataStore as a control variable
+  - LabJack
+- SlowPy-HDL: HDL-like control logic in Python
+- SlowTask auto-loading
+- Jupyter integration
+- Watchdog (SlowDash "freeze" detection and auto restarting)
+
+#### 2024-11-14 Jupyter plugin
+- Add the following block in `SlowdashProject.yaml`:
+```
+  extension:
+    - name: jupyter
+      parameters:
+        url: JUPYTER_URL
+        token: JUPYTER_TOKEN
+```
+- To use in docker-compose, see `ExampleProjects/Jupyter`.
+
+#### 2024-11-08 VISA interface in SlowPy Control
+- `ControlSystem.visa(visa_address). ...`
+- `scpi()` can be appended
+
+#### 2024-11-07 API Extension plugin
+- New type of plugin, to extend SlowDash API
+
+#### 2024-11-04 Layout panel dynamic loading
+
+#### 2024-10-03 SlowPy DataStore as a control variable
+- implemented in `slowpy/control/control_DataStore.py`
+
 #### 2024-09-18 SlowDash Watchdog (SlowDog)
 - SlowDog sends HTTP requests to the SlowDash server periodically, and if it does not receive a reply before timeout, the dog kills the server and restarts another one.
 - Use `--slowdog` option to `slowdash` to enable this. This is already enabled for the Docker container.
