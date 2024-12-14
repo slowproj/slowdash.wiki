@@ -16,6 +16,9 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
 
 ## Updates
+#### 2024-12-14 Apache WSGI Interface
+- Run `SLOwDASH/utils/slowdash-setup-apache.py --interface=WSGI` to do the setup
+- See [Project Setup section](https://slowproj.github.io/slowdash/ProjectSetup.html) for details.
 
 ### 2024-11-14 "2411 Skykomish" Release
 Major changes since 2407 Snoqualmie are:
