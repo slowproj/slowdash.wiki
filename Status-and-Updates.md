@@ -13,11 +13,14 @@
 ## Known Bugs
 - The time-series scatter plot is incorrect if the data points of the two input time-series are not aligned. This will be fixed when the data analysis/transform framework is implemented.
 
-- Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI mode.)
+- The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
+
+- Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
-#### 2024-12-14 Apache WSGI Interface
-- Run `SLOwDASH/utils/slowdash-setup-apache.py --interface=WSGI` to do the setup
+#### 2024-12-14 WSGI Interface
+- `main/web/slowdash_wsgi.py` implements the WSGI interface
+- Run `SLOwDASH/utils/slowdash-setup-apache.py --interface=WSGI` to do the setup for Apache
 - See [Project Setup section](https://slowproj.github.io/slowdash/ProjectSetup.html) for details.
 
 ### 2024-11-14 "2411 Skykomish" Release
