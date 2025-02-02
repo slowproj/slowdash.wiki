@@ -18,6 +18,11 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
+#### 2025-01-31 ASGI Interface
+- Made `SlowAPI` micro web framework (under `slowdash/app/server/slowapi`) to be the basis of all the SlowDash web services.
+- ASGI should provide faster responses. Also, the "real-time display" in to-do will be built on that.
+- To use ASGI, install the `uvicorn` python package (`pip install uvicorn`). Otherwise SlowDash will fall back to WSGI.
+
 #### 2024-12-31 Re-organized the API/Config structure
 - &#x2757; The Jupyter config path in the `SlowdashProject.yaml` is changed:
   - from `extension/name=jupyter` to `export/type=jupyter`
