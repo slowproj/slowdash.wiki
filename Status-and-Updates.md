@@ -18,6 +18,9 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
+#### Built-in HTTPS server (ASGI only)
+- See [Project Setup section](https://slowproj.github.io/slowdash/ProjectSetup.html) for setup procedure.
+
 #### 2025-01-31 ASGI Interface
 - Made `SlowAPI` micro web framework (under `slowdash/app/server/slowapi`) to be the basis of all the SlowDash web services.
 - ASGI should provide faster responses. Also, the "real-time display" in to-do will be built on that.
