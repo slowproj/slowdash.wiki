@@ -35,12 +35,6 @@
 - SlowPy SlowDash-HTTP + Scpization + Node Exports
 - Implement as a user module, put it in `plugins`, optional loading from there
 
-## Web SVG Editor
-#### Goal
-- Provide a convenient way to create and edit the dashboard base image
-#### Implementation
-- Use Method-Draw?
-
 ## Flexible Layout
 #### Goal
 - Enable arbitrary layout of panels
