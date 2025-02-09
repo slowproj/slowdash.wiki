@@ -10,6 +10,26 @@
 - The analysis part of the `SlowPy` library will be largely restructured.
 - Data transform (data functors) is at a design stage.
 
+## To-do
+### Big items
+- Real-time updating (using Web Sockets)
+- Data transform, including resampling with bin-stats (min/max/std) and table-to-graph
+- Messaging system interface (Redis pub/sub, AMQP, ZMQ, Kafka)
+- Log messages, Alarms
+- Table row/cell attributes (colors, links, etc.)
+- User management & user roles
+- Flexible layout
+- Graphical display widgets
+- Dashboard Canvas design tool, built-in SVG editor
+
+### Minor items (selected)
+- Second vertical axis
+- Color-coded graph points
+- Preference settings, custom styles, home layout
+- Folder-less project (DB entry, on-memory, .db file, etc.), project configuration from `config`
+- time-range table (run table, phase table, ...)
+
+
 ## Known Bugs
 - The time-series scatter plot is incorrect if the data points of the two input time-series are not aligned. This will be fixed when the data analysis/transform framework is implemented.
 
