@@ -10,7 +10,7 @@
 - The analysis part of the `SlowPy` library will be largely restructured.
 - Data transform (data functors) is at a design stage.
 
-## To-do
+## To-do Items
 ### Big items
 - Real-time updating (using Web Sockets)
 - Data transform, including resampling with bin-stats (min/max/std) and table-to-graph
@@ -216,6 +216,6 @@ These two cannot be used simultaneously. For more details, see the [Pages docume
 
 ### 2024-01-14 "2401 Nisqually" Release
 - Data visualization is mostly working (except for custom layout)
-- Tested back-end bindings include: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
+- Tested back-end bindings including: PostgreSQL, SQLite, InfluxDB, Redis, CouchDB
 - Controls are primitive, subject to large changes in the future releases
 - All the analysis-related functions are experimental (SlowPy and Data Functors)
