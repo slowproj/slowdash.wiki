@@ -12,7 +12,6 @@
 
 ## To-do Items
 ### Big items
-- Real-time updating (using Web Sockets)
 - Data transform, including resampling with bin-stats (min/max/std) and table-to-graph
 - Messaging system interface (Redis pub/sub, AMQP, ZMQ, Kafka)
 - Log messages, Alarms
@@ -38,7 +37,25 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
-#### Built-in HTTPS server (ASGI only)
+#### 2025-02-21 Web API overriding by user modules
+- Now user module is a "Slowlette" (SlowDash Web API server) module
+- Slowlett Apps defined in user modules will be automatically integrated using the Slowlette aggregation mechanism
+- See [Slowlette documentation](https://slowproj.github.io/slowdash/Slowlette.html) for details
+
+#### 2025-02-18 Config file generation by user Python script (for JSON/YAML/HTML files in `config`)
+- By placing `slowplot-XXX.py` under `config`, it will be executed instead of reading `slowplot-XXX.json`.
+- In the Python code, define a function `async def _setup(app)` and return a Python dict.
+
+#### 2025-02-15 Data streaming using WebSocket
+- In SlowTask, ControlNode variables can now `deliver()` the values (sending the values to browsers via WebSocket)
+
+#### 2025-02-08 Redis Async access
+- The old (non async) version was renamed to `datasource_Redis_NoAsync`, being a fallback when the server is not ASGI.
+
+#### 2025-02-05 Python venv for SlowDash
+- Now the setup process creates a dedicated venv for SlowDash, with installing ASGI server etc.
+
+#### 2025-02-01 Built-in HTTPS server (ASGI only)
 - See [Project Setup section](https://slowproj.github.io/slowdash/ProjectSetup.html) for setup procedure.
 
 #### 2025-01-31 ASGI Interface
