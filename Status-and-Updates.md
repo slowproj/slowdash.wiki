@@ -37,6 +37,12 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
+#### 2025-02-28 User HTML
+- Files under the project's `userhtml` will be available to browsers at `api/userhtml/{filename}`
+- The HTML files under that can use all the HTML features, such as CSS and Javascript (embedded and external).
+- SlowDash's Web API and Javascript library are accessible using relative URL.
+- See [User HTML section](https://slowproj.github.io/slowdash/UserHtml.html) for details
+
 #### 2025-02-21 Web API overriding by user modules
 - Now user module is a "Slowlette" (SlowDash Web API server) module
 - Slowlett Apps defined in user modules will be automatically integrated using the Slowlette aggregation mechanism
