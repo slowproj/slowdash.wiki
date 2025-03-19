@@ -37,6 +37,10 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
+#### 2025-03-18 Async access to PostgreSQL and MySQL
+- Async access is used by default for PostgreSQL (by `asyncpg`) and MySQL (by `aiomysql`)
+- To use non-async access, use `type: PostgreSQL_NoAsync` (PostgreSQL by `psycopg2`) or `type: MySQL_NoAsync` (MySQL by `mysql-connector`).
+
 #### 2025-02-28 User HTML
 - Files under the project's `userhtml` will be available to browsers at `api/userhtml/{filename}`
 - The HTML files under that can use all the HTML features, such as CSS and Javascript (embedded and external).
