@@ -37,6 +37,10 @@
 - Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
 
 ## Updates
+#### 2025-04-01 Reverse Proxy examples
+- Nginx [ExampleProjects/ReverseProxy/Nginx](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Nginx), Apache [ExampleProjects/ReverseProxy/Apache](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Apache)
+- Jupyter with a reverse proxy: [ExampeProjects/Jupyter/NginxProxy](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/Jupyter/NginxProxy)
+
 #### 2025-03-18 Async access to PostgreSQL and MySQL
 - Async access is used by default for PostgreSQL (by `asyncpg`) and MySQL (by `aiomysql`)
 - To use non-async access, use `type: PostgreSQL_NoAsync` (PostgreSQL by `psycopg2`) or `type: MySQL_NoAsync` (MySQL by `mysql-connector`).
