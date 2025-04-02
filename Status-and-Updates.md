@@ -34,8 +34,6 @@
 
 - The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
 
-- Currently the web server is single-threaded. If one request takes a long time, all the other requests are delayed. (This does not apply to the CGI/WSGI mode; setting up a second SlowDash server with WSGI for external access might be a good idea.)
-
 ## Updates
 #### 2025-04-01 Reverse Proxy examples
 - Nginx [ExampleProjects/ReverseProxy/Nginx](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Nginx), Apache [ExampleProjects/ReverseProxy/Apache](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Apache)
