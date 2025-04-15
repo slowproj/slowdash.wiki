@@ -35,6 +35,21 @@
 - The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
 
 ## Updates
+#### 2025-04-14 InfluxDB tag-scan control
+- Channel names (tag values and fields) are obtained through InfluxDB queries; however, InfluxDB defaults do not extend back to a long range.
+- Parameters to specify data time range are added to the time_series configuration:
+```
+data_source:
+  url:influxdb://ORG:TOKEN@HOST:PORT/BUCKET
+  time_series:
+    schema: MEASUREMENT
+    tags:
+      scan_date: 2025-01-01
+      scan_length: 100d
+```
+The tag values and fields are scanned for the time range `scan_date - scan_length` to `scan_date`.
+Default `scan_date` is `now()` and default `scan_length` is `10d`.
+
 #### 2025-04-01 Reverse Proxy examples
 - Nginx [ExampleProjects/ReverseProxy/Nginx](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Nginx), Apache [ExampleProjects/ReverseProxy/Apache](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/ReverseProxy/Apache)
 - Jupyter with a reverse proxy: [ExampeProjects/Jupyter/NginxProxy](https://github.com/slowproj/slowdash/tree/main/ExampleProjects/Jupyter/NginxProxy)
