@@ -26,6 +26,7 @@
 - Color-coded graph points
 - Preference settings, custom styles, home layout
 - Folder-less project (DB entry, on-memory, .db file, etc.), project configuration from `config`
+- WebDAV blob storage
 - time-range table (run table, phase table, ...)
 
 
@@ -35,6 +36,29 @@
 - The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
 
 ## Updates
+#### 2025-04-23 External Blob Storage
+- Blob data block can be stored outside a database (database stores a link (id) to blob)
+- To write (SlowPy)
+```
+    blob_storage = BlobStorage_File(basedir='.', names=['photos', '%y-%m', '%y%m%d-%H%M%S-%Z', ext='.jpg')
+    ...
+    while in_run_loop:
+        blob_id = blob_storage.write(photo_image)
+        datastore.append({'photo': blob_id})
+```
+This will create a directory `photos/YY-MM/` and store files named `YYMMDD-HHMMSS-TZ.jpg`.
+Other parameter substitutions include `${timestamp}`, `${md5}`, and `${uuid}`.
+- To read (SlowdashProject.yaml)
+```
+  data_source:
+    obj_time_series:
+      ...
+    blob_storage:
+      type: file
+      base_directory: .
+```
+
+
 #### 2025-04-14 InfluxDB tag-scan control
 - Channel names (tag values and fields) are obtained through InfluxDB queries; however, InfluxDB defaults do not extend back to a long range.
 - Parameters to specify data time range are added to the time_series configuration:
