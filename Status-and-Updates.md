@@ -47,7 +47,7 @@
         datastore.append({'photo': blob_id})
 ```
 This will create a directory `photos/YY-MM/` and store files named `YYMMDD-HHMMSS-TZ.jpg`.
-Other parameter substitutions include `${timestamp}`, `${md5}`, and `${uuid}`.
+Other parameter substitutions include `${timestamp}`, `${md5}`, `$md5[N:M]`, and `${uuid}`.
 - To read (SlowdashProject.yaml)
 ```
   data_source:
