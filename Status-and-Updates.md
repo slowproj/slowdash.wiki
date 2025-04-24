@@ -40,7 +40,7 @@
 - Blob data block can be stored outside a database (database stores a link (id) to blob)
 - To write (SlowPy)
 ```
-    blob_storage = BlobStorage_File(basedir='.', names=['photos', '%y-%m', '%y%m%d-%H%M%S-%Z', ext='.jpg')
+    blob_storage = BlobStorage_File(basedir='data/blob', names=['photos', '%y-%m', '%y%m%d-%H%M%S-%Z', ext='.jpg')
     ...
     while in_run_loop:
         blob_id = blob_storage.write(photo_image)
@@ -55,7 +55,7 @@ Other parameter substitutions include `${timestamp}`, `${md5}`, `$md5[N:M]`, and
       ...
     blob_storage:
       type: file
-      base_directory: .
+      base_directory: data/blob
 ```
 
 
