@@ -44,7 +44,7 @@
     ...
     while in_run_loop:
         blob_id = blob_storage.write(photo_image)
-        datastore.append({'photo': blob_id})
+        datastore.append(blob_id, tag='photo')
 ```
 This will create a directory `photos/YY-MM/` and store files named `YYMMDD-HHMMSS-TZ.jpg`.
 Other parameter substitutions include `${timestamp}`, `${md5}`, `$md5[N:M]`, and `${uuid}`.
