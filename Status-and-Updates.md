@@ -36,6 +36,13 @@
 - The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
 
 ## Updates
+
+#### 2025-07-10 Dynamic generation of HTML and Plot-Panel Layout by UserModule/TaskModule
+- Define `_get_html()` in UserModule to generate `config/html-XXX.html` file equivalent
+- Define `_get_layout()` in UserModule to generate `config/slowplot-XXX.json` file equivalent
+- Multiple generations of HTML and Layouts are possible.
+- More in the documentation, [UserModule/AdvancedTopics](https://slowproj.github.io/slowdash/UserModule.html)
+
 #### 2025-04-23 External Blob Storage
 - Blob data block can be stored outside a database (database stores a link (id) to blob)
 - To write (SlowPy)
@@ -57,7 +64,6 @@ Other parameter substitutions include `${timestamp}`, `${md5}`, `$md5[N:M]`, and
       type: file
       base_directory: data/blob
 ```
-
 
 #### 2025-04-14 InfluxDB tag-scan control
 - Channel names (tag values and fields) are obtained through InfluxDB queries; however, InfluxDB defaults do not extend back to a long range.
@@ -84,8 +90,8 @@ Default `scan_date` is `now()` and default `scan_length` is `10d`.
 
 #### 2025-02-28 User HTML
 - Files under the project's `userhtml` will be available to browsers at `api/userhtml/{filename}`
-- The HTML files under that can use all the HTML features, such as CSS and Javascript (embedded and external).
-- SlowDash's Web API and Javascript library are accessible using relative URL.
+- The HTML files under that can use all the HTML features, such as CSS and JavaScript (embedded and external).
+- SlowDash's Web API and JavaScript library are accessible using a relative URL.
 - See [User HTML section](https://slowproj.github.io/slowdash/UserHtml.html) for details
 
 #### 2025-02-21 Web API overriding by user modules
@@ -134,7 +140,7 @@ Major changes since 2407 Snoqualmie are:
 - SlowTask auto-loading
 - Jupyter integration
 - MySQL support
-- Watchdog (SlowDash "freeze" detection and auto restarting)
+- Watchdog (SlowDash "freeze" detection and auto-restarting)
 
 #### 2024-11-14 Jupyter plugin
 - Add the following block in `SlowdashProject.yaml`:
@@ -145,7 +151,7 @@ Major changes since 2407 Snoqualmie are:
         url: JUPYTER_URL
         token: JUPYTER_TOKEN
 ```
-- To use in docker-compose, see `ExampleProjects/Jupyter`.
+- To use in Docker Compose, see `ExampleProjects/Jupyter`.
 
 #### 2024-11-08 VISA interface in SlowPy Control
 - `ControlSystem.visa(visa_address). ...`
