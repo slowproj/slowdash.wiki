@@ -37,6 +37,16 @@
 
 ## Updates
 
+### 2025-07-14: "2507 Nooksack" Release
+Major changes since 2411 Skykomish are:
+- Drastic performance improvements
+  - ASGI interface with new Web server engine (Slowlette)
+  - HTTP/2 with a Nginx reverse proxy tested and recommended
+  - Async I/O for PostgreSQL, MySQL, and Redis
+- Data Streaming using WebSockets
+- Dynamic generation (by user scripting) of plot layouts and HTML contents
+- Fully-featured user HTML pages with embedded SlowDash JS objects
+
 #### 2025-07-10 Dynamic generation of HTML and Plot-Panel Layout by UserModule/TaskModule
 - Define `_get_html()` in UserModule to generate `config/html-XXX.html` file equivalent
 - Define `_get_layout()` in UserModule to generate `config/slowplot-XXX.json` file equivalent
