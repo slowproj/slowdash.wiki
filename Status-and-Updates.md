@@ -38,6 +38,7 @@
 ## Updates
 
 #### 2025-07-19 Timeseries Scatter last point marking
+- The last point can be highlighted using a different marker type, size, or color.
 
 ### 2025-07-18: "2507 Nooksack" Release
 Major changes since 2411 Skykomish are:
