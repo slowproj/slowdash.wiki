@@ -37,6 +37,8 @@
 
 ## Updates
 
+#### 2025-07-19 Timeseries Scatter last point marking
+
 ### 2025-07-18: "2507 Nooksack" Release
 Major changes since 2411 Skykomish are:
 - Drastic performance improvements
