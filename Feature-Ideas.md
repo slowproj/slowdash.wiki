@@ -49,6 +49,23 @@ async def _loop():
 - One YAML per task, only one `task-slowpy_control` can be imported -> SlowDash multi-process
   - Or change the (internal) module name on loading in `sd_usermodule.py`.
 
+## Python variable intercepting 
+For a very standard python script, not importing any SlowPy library etc.,
+```python
+import time, random
+x = 0
+while True:
+  x += random.random()
+  time.sleep(1)
+```
+Call `export()` for any global variables from SlowDash side: 
+```yaml
+slowdash_project:
+  task:
+    name: random_walk
+    export: [ "x" ]
+```
+
 ## Measurement Archive and Catalog
 #### Goal
 - Archive measurement data and plots together
