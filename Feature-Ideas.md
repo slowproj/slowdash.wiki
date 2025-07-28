@@ -68,6 +68,7 @@ slowdash_project:
 ```
 #### Implementation
 - After the task module is loaded, obtain the variable from the module object and `export()` it.
+- Maybe a regex/glob pattern for variable names would be useful.
 
 ## Measurement Archive and Catalog
 #### Goal
