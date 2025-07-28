@@ -11,15 +11,16 @@ slowpy_control:
         - type: command
           name: V
           args: "MEASURE:V"
-          get_on_loop: true
+          get_in_loop: true
         - type: command
           name: A
           args: "MEASURE:A"
-          get_on_loop: true
+          get_in_loop: true
         - type: command
           name: OUTPUT
           args: "OUTPUT"
           set_on_init: "ON"
+          get_in_loop: true
 ```
 corresponds to
 ```python
@@ -35,6 +36,7 @@ def _initialize():
 async def _loop():
   await ctrl.publish(await V.aio_get(), name="V")
   await ctrl.publish(await A.aio_get(), name="A")
+  await ctrl.publish(await OUTPUT.aio_get(), name="OUTPUT")
   await ctrl.aio_sleep(INTERVAL)
 ```
 
