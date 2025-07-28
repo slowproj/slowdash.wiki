@@ -30,13 +30,17 @@ V = scpi.command("MEASURE:V")
 A = scpi.command("MEASURE:A")
 OUTPUT = scpi.command("OUTPUT")
 
-def _initialize():
+ctrl.export(V, "V")
+ctrl.export(A, "A")
+ctrl.export(OUTPUT, "OUTPUT")
+
+async def _initialize():
   OUTPUT.set("ON")
 
 async def _loop():
-  await ctrl.publish(await V.aio_get(), name="V")
-  await ctrl.publish(await A.aio_get(), name="A")
-  await ctrl.publish(await OUTPUT.aio_get(), name="OUTPUT")
+  await ctrl.publish(V)
+  await ctrl.publish(A)
+  await ctrl.publish(OUTPUT)
   await ctrl.aio_sleep(INTERVAL)
 ```
 
