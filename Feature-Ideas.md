@@ -50,12 +50,13 @@ async def _loop():
   - Or change the (internal) module name on loading in `sd_usermodule.py`.
 
 ## Python variable intercepting 
+#### Goal
 For a very standard python script, not importing any SlowPy library etc.,
 ```python
 import time, random
 x = 0
 while True:
-  x += random.random()
+  x += 2 * random.random() - 1
   time.sleep(1)
 ```
 Call `ControlSystem.export()` for any global variables from SlowDash side: 
@@ -65,6 +66,8 @@ slowdash_project:
     name: random_walk
     export: [ "x" ]
 ```
+#### Implementation
+- After the task module is loaded, obtain the variable from the module object and `export()` it.
 
 ## Measurement Archive and Catalog
 #### Goal
