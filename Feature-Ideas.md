@@ -58,7 +58,7 @@ while True:
   x += random.random()
   time.sleep(1)
 ```
-Call `export()` for any global variables from SlowDash side: 
+Call `ControlSystem.export()` for any global variables from SlowDash side: 
 ```yaml
 slowdash_project:
   task:
