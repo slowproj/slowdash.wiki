@@ -33,13 +33,13 @@ def _initialize():
   OUTPUT.set("ON")
 
 async def _loop():
-  await ctrl.publish(V.get(), name="V")
-  await ctrl.publish(A.get(), name="A")
-  await ctrl.sleep(INTERVAL)
+  await ctrl.publish(await V.aio_get(), name="V")
+  await ctrl.publish(await A.aio_get(), name="A")
+  await ctrl.aio_sleep(INTERVAL)
 ```
 
 - A slowtask script, named `task-slowpy_control.py` will be placed under `slowdash/app/plugin`.
-- The YAML file name is a parameter to the task
+- The YAML file name is a parameter to the task.
 - One YAML per task, only one `task-slowpy_control` can be imported -> SlowDash multi-process
   - Or change the (internal) module name on loading in `sd_usermodule.py`.
 
