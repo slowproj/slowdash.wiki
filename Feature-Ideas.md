@@ -41,6 +41,7 @@ async def _loop():
 - A slowtask script, named `task-slowpy_control.py` will be placed under `slowdash/app/plugin`.
 - The YAML file name is a parameter to the task
 - One YAML per task, only one `task-slowpy_control` can be imported -> SlowDash multi-process
+  - Or change the (internal) module name on loading in `sd_usermodule.py`.
 
 ## Measurement Archive and Catalog
 #### Goal
