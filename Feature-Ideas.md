@@ -1,3 +1,47 @@
+## SlowPy Control Configuration by YAML
+A YAML file below
+```YAML
+slowpy_control:
+  node:
+    type: ethernet
+    args: { "host": "192.168.1.29", "port": 17674 }
+    node:
+      type: scpi
+      node:
+        - type: command
+          name: V
+          args: "MEASURE:V"
+          get_on_loop: true
+        - type: command
+          name: A
+          args: "MEASURE:A"
+          get_on_loop: true
+        - type: command
+          name: OUTPUT
+          args: "OUTPUT"
+          set_on_init: "ON"
+```
+corresponds to
+```python
+from slowpy.control import control_system as ctrl
+scpi = ctrl.ethernet(host="192.168.1.29", port=17674).scpi()
+V = scpi.command("MEASURE:V")
+A = scpi.command("MEASURE:A")
+OUTPUT = scpi.command("OUTPUT")
+
+def _initialize():
+  OUTPUT.set("ON")
+
+async def _loop():
+  await ctrl.publish(V.get(), name="V")
+  await ctrl.publish(A.get(), name="A")
+  await ctrl.sleep(INTERVAL)
+```
+
+- A slowtask script, named `task-slowpy_control.py` will be placed under `slowdash/app/plugin`.
+- The YAML file name is a parameter to the task
+- One YAML per task, only one `task-slowpy_control` can be imported -> SlowDash multi-process
+
 ## Measurement Archive and Catalog
 #### Goal
 - Archive measurement data and plots together
