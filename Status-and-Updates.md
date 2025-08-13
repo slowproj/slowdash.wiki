@@ -37,7 +37,28 @@
 
 ## Updates
 
-#### 2025-07-19 Timeseries Scatter last point marking
+#### 2025-08-10 SlowPy publishing Matplotlib Figure
+- A figure object of Matplotlib can be directly publish()-ed in SlowPy
+- A layout configuration (slowplot-XXX.json) will be dynamically created based on the figure layout (Axes)
+- Data objects (histograms, plots, etc.) are extracted from the figure and publish()-ed.
+- See example in ExampleProjects/Streaming/Matplotlib
+
+#### 2025-08-09 Envelope drawing
+- On plot panels, an envelope showing graph's min and max values can be drawn
+- Currently available only for SlowPy Trend
+- See example in ExampleProjects/Streaming/Trend
+
+#### 2025-08-02 Single Value Panel
+- New slowplot panel to display one scalar value
+- To display the last value of a time-series of scalers, or to display a publish()-ed scalar value
+
+#### 2025-07-27 SlowPy exporting / publishing various Python types
+- `export(value, name="...")` can take not only a slowpy control node, but also a slowpy graph/histogram, Python dataclass, dict, and class instance
+- `publish(value, name="...")` can take, in addition to the values export-table, Python immutables such as str and float
+- `ControlSystem.export()` will replace the `_export()` callback
+- `ControlSystem.publish()` will replace the `Node.deliver()` method
+
+#### 2025-07-20 Timeseries Scatter last point highlighting
 - The last point can be highlighted using a different marker type, size, or color.
 
 ### 2025-07-18: "2507 Nooksack" Release
