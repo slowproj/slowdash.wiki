@@ -37,6 +37,17 @@
 
 ## Updates
 
+
+#### 2025-10-15 RabbitMQ
+- Pub/Sub to RabbitMQ, and RPC are implemented
+- Both async and no-async versions
+- publish example: `p=rabbitmq().topic_exchange(name).publish(routing_key); await p.aio_set(value)`
+- subscribe example: `q=rabbitmq().topic_exchange(name).queue(qname, routing_key); value = await q.aio_get()`
+
+#### 2025-09-23 HDF5 data storage (SlowPy)
+- Writes time-series data to an HDF5 file in a wide, row-append format
+- Using NumPy compound dtypes (timestamp : channels)
+
 #### 2025-08-10 SlowPy publishing Matplotlib Figure
 - A figure object of Matplotlib can be directly publish()-ed in SlowPy
 - A layout configuration (slowplot-XXX.json) will be dynamically created based on the figure layout (Axes)
