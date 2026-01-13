@@ -31,12 +31,29 @@
 
 
 ## Known Bugs
-- The time-series scatter plot is incorrect if the data points of the two input time-series are not aligned. This will be fixed when the data analysis/transform framework is implemented.
-
-- The time-series projection histogram is affected by resampling. This will be fixed when the data analysis/transform framework is implemented.
+- Be careful how resampling affects the visualization:
+  - The time-series projection histograms accumulate the data points after resampling. This can be avoided by setting the resampling threshold to a very large number (disable resampling).
+  - The time-series scatter plots become incorrect if two time-series data points are not aligned. If data points are not aligned, set the resampling threshold to zero (always apply resampling).
 
 ## Updates
 
+#### 2025-12-23 Options to control resampling behavior
+- Time-series plots now have options to set various parameters:
+  - Resampling buckets: the number of data points after resampling
+  - Reducer: `last`, `mean`, `median`, etc.: the value that represents each resampling bucket
+  - Envelope checkbox: controls whether the min-max envelope is calculated or not
+  - Threshold: the length of the display time range above which resampling is applied
+- Note:
+  - Calculating the envelope can be slow depending on the setup (resampling in DB query will be disabled).
+  - Using too many resampling buckets (or setting the threshold too high) can slow down or crash the web browsers.
+
+#### 2025-12-16 Option to place the legend box at the left-top corner
+
+#### 2025-11-24 Examples/SlowTask/WebPost
+- A simple example to post data values from external programs through HTTP-POST
+
+#### 2025-11-22 Table element to display a list of data values
+- The Table element on the Layout can show the raw time-series values. Select `Value Table` for the Data Type and then choose the channel.
 
 #### 2025-10-15 RabbitMQ
 - Pub/Sub to RabbitMQ, and RPC are implemented
