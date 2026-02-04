@@ -18,14 +18,16 @@
 - Table row/cell attributes (colors, links, etc.)
 - User management & user roles
 - Flexible layout
+- Settings in a side-panel (replace the dialogs) 
 - Graphical display widgets
 - Dashboard Canvas design tool, built-in SVG editor
 
 ### Minor items (selected)
 - Second vertical axis
 - Color-coded graph points
+- Sortable tables
 - Preference settings, custom styles, home layout
-- Folder-less project (DB entry, on-memory, .db file, etc.), project configuration from `config`
+- Directory-less project (DB entry, on-memory, .db file, etc.), project configuration from `config`
 - WebDAV blob storage
 - time-range table (run table, phase table, ...)
 
