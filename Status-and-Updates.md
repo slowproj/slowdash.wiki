@@ -53,7 +53,7 @@ Major changes since 2507 Nooksack are:
   - Supports NATS, MQTT, RabbitMQ, Redis Pubsub, and SlowMQ (SlowDash's built-in MQ)
   - All in async, implement reconnecting
 - DB reconnect and rescan
-- Mode devices: Modbus, LabJack, Nanotech Motors, etc.
+- Mode devices: Modbus, LabJack, Nanotech Motors, Audio Input (PC mic), etc.
 
 #### 2026-03-24 PubSub in SlowPy
 - In slowpy/control, the following PubSub modules are now available:
