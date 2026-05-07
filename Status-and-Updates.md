@@ -38,12 +38,30 @@
 
 ## Updates
 
+### 2026-05-06: "2605 Stawamus" Release
+Major changes since 2507 Nooksack are:
+- Plotting improvements:
+  - Single value panels
+  - Table view of time-series data
+  - Customized resampling, min/max envelopes
+  - Optional previous point fetching
+- SlowPy data features:
+  - streaming of various data types, including Python dataclass, dict, immutables, etc., in addition to histograms and graphs
+  - streaming of Matplotlib figures, with extraction of data points and plot layouts
+  - writing to HDF5 files
+- PubSub modules in SlowPy
+  - Supports NATS, MQTT, RabbitMQ, Redis Pubsub, and SlowMQ (SlowDash's built-in MQ)
+  - All in async, implement reconnecting
+- DB reconnect and rescan
+- Mode devices: Modbus, LabJack, Nanotech Motors, etc.
+
 #### 2026-03-24 PubSub in SlowPy
 - In slowpy/control, the following PubSub modules are now available:
   - [Async]: AsyncNATS, AsyncMQTT, AsyncRabbitMQ, AsyncRedis pubsub, and AsyncSlowMQ
   - [Non Async]: MQTT, RabbitMQ, Redis pubsub
 - All PubSub modules implement reconnecting
 - SlowMQ: SlowDash's Pubsub fabric using the SlowDash server as a broker and JSON on WebSockets for message exchange
+- See `lib/slowpy/test/test-control-async-PUBSUB.py` for examples
 
 #### 2026-03-12 DB reconnect and rescan
 - With the "update" button in the Channel List panel, reconnecting to DB and updating the channel list is attempted.
@@ -67,6 +85,7 @@
 
 #### 2025-11-24 Examples/SlowTask/WebPost
 - A simple example to post data values from external programs through HTTP-POST
+- [May 1, 2025] Moved to `ExampleProjects/Advanced/WebPost`
 
 #### 2025-11-22 Table element to display a list of data values
 - The Table element on the Layout can show the raw time-series values. Select `Value Table` for the Data Type and then choose the channel.
