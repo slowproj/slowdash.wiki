@@ -13,7 +13,6 @@
 ## To-do Items
 ### Big items
 - Data transform, including resampling with bin-stats (min/max/std) and table-to-graph
-- Messaging system interface (Redis pub/sub, AMQP, ZMQ, Kafka)
 - Log messages, Alarms
 - Table row/cell attributes (colors, links, etc.)
 - User management & user roles
@@ -34,10 +33,25 @@
 
 ## Known Bugs
 - Be careful how resampling affects the visualization:
-  - The time-series projection histograms accumulate the data points after resampling. This can be avoided by setting the resampling threshold to a very large number (disable resampling).
+  - The time-series projection histograms accumulate the data points after resampling. This can be avoided by setting the resampling threshold to a very large value (i.e., disabling resampling).
   - The time-series scatter plots become incorrect if two time-series data points are not aligned. If data points are not aligned, set the resampling threshold to zero (always apply resampling).
 
 ## Updates
+
+#### 2026-03-24 PubSub in SlowPy
+- In slowpy/control, the following PubSub modules are now available:
+  - [Async]: AsyncNATS, AsyncMQTT, AsyncRabbitMQ, AsyncRedis pubsub, and AsyncSlowMQ
+  - [Non Async]: MQTT, RabbitMQ, Redis pubsub
+- All PubSub modules implement reconnecting
+- SlowMQ: SlowDash's Pubsub fabric using the SlowDash server as a broker and JSON on WebSockets for message exchange
+
+#### 2026-03-12 DB reconnect and rescan
+- With the "update" button in the Channel List panel, reconnecting to DB and updating the channel list is attempted.
+- The DB contents can be updated without restarting SlowDash.
+
+#### 2026-03-03 Options to fetch "prior" data point
+- With a prior point, the last value will always be shown (if exists) with the "last" line type.
+- This feature is particularly useful if data recording intervals are large, e.g., for set points.
 
 #### 2025-12-23 Options to control resampling behavior
 - Time-series plots now have options to set various parameters:
