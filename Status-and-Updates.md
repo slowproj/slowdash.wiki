@@ -1,4 +1,5 @@
 ## Status
+
 #### Data visualization is almost completed
 - Layout is a big to-do item for the future.
 - Maybe a graphical design tool for the Canvas (schematic view) will be added.
@@ -37,6 +38,55 @@
   - The time-series scatter plots become incorrect if two time-series data points are not aligned. If data points are not aligned, set the resampling threshold to zero (always apply resampling).
 
 ## Updates
+
+#### 2026-11-XX "Mamquam": process-based SlowTasks on SlowMesh
+- SlowTasks are now executed as a process
+  - complete cleanup on exit
+  - independent start/stop
+  - remote tasks / distributed parallel processing
+- SlowMesh: communication between tasks
+  - pub/sub, RPC, and registry
+  - logs, consoles, and heartbeats on the mesh
+- Web Form synchronization
+  - input values on forms are immediately synchronized across browsers
+  - values on forms are restored on server restart
+
+For details, see the Mesh documentation.
+
+&#x2757; <font color="red">Changes breaking backwards compatibility</font>:
+- User Python Script (SlowTask): 
+  - Removed all the implicit `get()`/`set()` mechanism from the ControlNode, such as `<=`, `int()`/`float()`, etc. Always call `get()`/`set()` explicitly.
+  - The `ctrl.export(obj, name)` method has been removed; use `ctrl.expose(name, obj)` instead.
+    - use `ctrl.expose()` inside/after `initialize()`, or call `ctrl.bind_tasklet(tasklet)` explicitly beforehand.
+- HTML Panel
+  - The `sd-live` attribute of `<input>` has been removed; use the form synchronization mechanism instead.
+  - The function qualifiers (`await`/`reentrant`/etc.) has been removed from the HTML side. Use the script side execution control (`concurrency='single'` etc.) instead.
+    - (none) -> `single`
+    - `await` -> `sync` (default)
+    - `reentrant` -> `parallel`
+
+#### 2026-11-XX <font color="red">Last "Stawamus" on the main branch</font>
+- tagged as 2611XX
+
+#### 2026-11-07 Histogram2d improvements
+- added the "box" style and the "skip zeros" option
+- async drawing on a dobule buffer (updating only after completing a SVG)
+
+#### 2026-11-07 "minimum width" option on the Y-axis of time-series plots
+
+#### 2026-08-21 SlowPy SCPI server binding-by-decorators
+- User functions in user SCPI server script can now use decorators to bind command handlers
+```python
+import slowpy
+scpi = slowpy.control.ScpiServer()
+
+@scpi.on('MEASure:Volt?')
+def get_V()
+  return ...
+```
+
+#### 2026-08-08 CAMAC device support
+- Currently only for Hoshin CCP-USB(V2): see Applications/DAQ/CAMAC/docs/README.md for details
 
 ### 2026-05-06: "2605 Stawamus" Release
 Major changes since 2507 Nooksack are:
