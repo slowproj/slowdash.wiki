@@ -58,7 +58,7 @@ For details, see the Mesh documentation.
   - Removed all the implicit `get()`/`set()` mechanism from the ControlNode, such as `<=`, `int()`/`float()`, etc. Always call `get()`/`set()` explicitly.
   - The `ctrl.export(obj, name)` method has been removed; use `ctrl.expose(name, obj)` instead.
     - Use `ctrl.expose()` inside/after `initialize()`, or call `ctrl.bind_tasklet(tasklet)` explicitly beforehand.
-  - The SlowTask scripts are now exected as single-thread async system. `def _loop(): device.wait()` will cause starvation.
+  - The SlowTask scripts are now exected as single-thread async system. `async def _loop(): device.wait()` will cause starvation.
     - Use `await device.aio_wait(timeout=timeout)` if possible
     - If not, do like `await asyncio.to_thread(device.wait, timeout=timeout)`
 - HTML Panel
