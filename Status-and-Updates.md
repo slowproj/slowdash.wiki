@@ -57,10 +57,13 @@ For details, see the Mesh documentation.
 - User Python Script (SlowTask): 
   - Removed all the implicit `get()`/`set()` mechanism from the ControlNode, such as `<=`, `int()`/`float()`, etc. Always call `get()`/`set()` explicitly.
   - The `ctrl.export(obj, name)` method has been removed; use `ctrl.expose(name, obj)` instead.
-    - use `ctrl.expose()` inside/after `initialize()`, or call `ctrl.bind_tasklet(tasklet)` explicitly beforehand.
+    - Use `ctrl.expose()` inside/after `initialize()`, or call `ctrl.bind_tasklet(tasklet)` explicitly beforehand.
+  - The SlowTask scripts are now exected as single-thread async system. `def _loop(): device.wait()` will cause starvation.
+    - Use `await device.aio_wait(timeout=timeout)` if possible
+    - If not, do like `await asyncio.to_thread(device.wait, timeout=timeout)`
 - HTML Panel
   - The `sd-live` attribute of `<input>` has been removed; use the form synchronization mechanism instead.
-  - The function qualifiers (`await`/`reentrant`/etc.) has been removed from the HTML side. Use the script side execution control (`concurrency='single'` etc.) instead.
+  - The function qualifiers (`await`/`reentrant`/etc.) have been removed from the HTML side. Use the script side execution control (`concurrency='single'` etc.) instead.
     - (none) -> `single`
     - `await` -> `sync` (default)
     - `reentrant` -> `parallel`
