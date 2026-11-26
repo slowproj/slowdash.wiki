@@ -68,7 +68,8 @@ For details, see the Mesh documentation.
     - `await` -> `sync` (default)
     - `reentrant` -> `parallel`
 - Project directory structure
-  - `config` is renamed to `contents` (`config` is still supported)
+  - `SlowdashProject.yaml` is renamed to `slowdash.yaml` (`SlowdashProject.yaml` is still supported)
+  - `config` is renamed to `sd_contents` (`config` is still supported)
 
 #### 2026-11-XX <font color="red">Last "Stawamus" on the main branch</font>
 - tagged as 2611XX
