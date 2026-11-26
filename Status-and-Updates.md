@@ -67,6 +67,8 @@ For details, see the Mesh documentation.
     - (none) -> `single`
     - `await` -> `sync` (default)
     - `reentrant` -> `parallel`
+- Project directory structure
+  - `config` is renamed to `contents` (`config` is still supported)
 
 #### 2026-11-XX <font color="red">Last "Stawamus" on the main branch</font>
 - tagged as 2611XX
