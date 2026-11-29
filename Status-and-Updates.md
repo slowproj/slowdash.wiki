@@ -53,6 +53,8 @@
 
 For details, see the Mesh documentation.
 
+For the complete list of changes and the migration steps from "Stawamus", see the [Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam) ([Japanese](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam-JP)).
+
 &#x2757; <font color="red">Changes breaking backwards compatibility</font>:
 - User Python Script (SlowTask): 
   - Removed all the implicit `get()`/`set()` mechanism from the ControlNode, such as `<=`, `int()`/`float()`, etc. Always call `get()`/`set()` explicitly.
