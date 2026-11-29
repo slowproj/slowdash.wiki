@@ -39,7 +39,7 @@
 
 ## Updates
 
-#### 2026-11-XX "Mamquam": process-based SlowTasks on SlowMesh
+#### 2026-11-29 "Mamquam": process-based SlowTasks on SlowMesh
 [Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam) ([Japanese](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam-JP))
 
 - SlowTasks are now executed as a process
@@ -73,8 +73,8 @@ For details, see the Mesh documentation.
   - `SlowdashProject.yaml` is renamed to `slowdash.yaml` (`SlowdashProject.yaml` is still supported)
   - `config` is renamed to `sd_contents` (`config` is still supported)
 
-#### 2026-11-XX <font color="red">Last "Stawamus" on the main branch</font>
-- tagged as 2611XX
+#### 2026-11-29 <font color="red">Last "Stawamus" on the main branch</font>
+- tagged as 261129
 
 #### 2026-11-07 Histogram2d improvements
 - added the "box" style and the "skip zeros" option
