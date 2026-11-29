@@ -40,6 +40,8 @@
 ## Updates
 
 #### 2026-11-XX "Mamquam": process-based SlowTasks on SlowMesh
+[Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam) ([Japanese](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam-JP))
+
 - SlowTasks are now executed as a process
   - complete cleanup on exit
   - independent start/stop
@@ -52,8 +54,6 @@
   - values on forms are restored on server restart
 
 For details, see the Mesh documentation.
-
-For the complete list of changes and the migration steps from "Stawamus", see the [Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam) ([Japanese](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam-JP)).
 
 &#x2757; <font color="red">Changes breaking backwards compatibility</font>:
 - User Python Script (SlowTask): 
