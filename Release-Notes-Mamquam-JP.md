@@ -6,7 +6,7 @@
 
 - [Scripting](https://slowproj.github.io/slowdash/Scripting_JP.html): SlowTask スクリプトの書き方（旧 Controls Script を置き換え）
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh_JP.html): SlowMesh と SlowTask の仕組み
-- [Panels](https://slowproj.github.io/slowdash/Panels.html#html_form): HTML フォームパネル
+- [Panels](https://slowproj.github.io/slowdash/Panels.html#html-form): HTML フォームパネル
 
 
 # 概要
