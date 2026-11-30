@@ -2,14 +2,11 @@
 
 この文書は，前回の "Stawamus"（2605）から "Mamquam" への変更点と，既存のプロジェクトを移行するための手順をまとめたものです．
 
-"Mamquam" は，バージョン 1.0 に向けた開発途中のスナップショットで，主に先進ユーザー向けのプレリリースです．
-1.0 までの間に，ここに書かれている API や設定が変更される可能性があります．
-
 各機能の詳細は，現バージョンの文書を参照してください．
 
 - [Scripting](https://slowproj.github.io/slowdash/Scripting_JP.html): SlowTask スクリプトの書き方（旧 Controls Script を置き換え）
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh_JP.html): SlowMesh と SlowTask の仕組み
-- [Panels](https://slowproj.github.io/slowdash/Panels.html): HTML フォームパネル
+- [Panels](https://slowproj.github.io/slowdash/Panels.html#html_form): HTML フォームパネル
 
 
 # 概要
@@ -41,7 +38,21 @@ SlowDash は，サポート期間が終了（EOL）していない Python を要
 Ubuntu 22.04 の標準の Python は 3.10，RHEL 9 系は 3.9 なので，これらの環境では新しい Python を用意する必要があります．
 
 #### 更新の手順
-`make update` で更新してください．
+Stawamus から Mamquam へは，後方互換性を壊す変更がいくつかあります．
+更新の際は，既存の SlowDash をリネームして保存してから，新しくインストールをする方が安全です．
+問題が生じた場合は，`source PATH/TO/SLOWDASH_TO_USE/bin/slowdash-bashrc` をするだけで使用する SlowDash バージョンを切り替えられます．
+リネームした既存の SlowDash では，インストール先のパスを更新するために `make` をやり直してください（これをしないと，旧版の設定が新しくインストールした方を指したままになります）．
+```console
+$ cd PATH/TO/SLOWDASH/..
+$ mv slowdash slowdash_Stawamus
+$ (cd slowdash_Stawamus && make && cd ..)   # 旧版を実行可能に維持
+$ git clone https://github.com/slowproj/slowdash
+$ cd slowdash
+$ make
+$ source bin/slowdash-bashrc
+```
+
+既存の SlowDash を更新する場合は，通常の更新手順どおり，`make update` を実行してください．
 ```console
 $ cd PATH/TO/SLOWDASH
 $ make update
@@ -50,7 +61,7 @@ $ make update
 これを忘れると異なるバージョンのソースが混ざり，問題が起きたときの原因の特定がとても難しくなります．
 
 `make` は Python のバージョンを確認し，3.11 より古い場合はエラーになります．
-システムの Python が古い場合は，pyenv などで新しい Python を用意してください（文書の Related Tools の節を参照）．
+システムの Python が古い場合は，pyenv などで新しい Python を用意してください（文書の [Related Tools](https://slowproj.github.io/slowdash/RelatedTools_JP.html) の節を参照）．
 以前の Python で作った venv が残っていて問題が起きる場合は，`venv` ディレクトリを削除してから `make` をやり直してください．
 
 `slowdash` コマンドは，エイリアスではなく `PATH` 上のコマンドになりました．
@@ -275,7 +286,6 @@ task 設定でタスク名の前に `@toolbox/` を付けて使います（例: 
 #### 文書
 - [Scripting](https://slowproj.github.io/slowdash/Scripting_JP.html)（Controls Script を置き換え，SlowMesh の使い方を含む）
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh_JP.html)
-- Data-Centric Controls，関連ツール（Related Tools）など
 
 
 # 既知の制約

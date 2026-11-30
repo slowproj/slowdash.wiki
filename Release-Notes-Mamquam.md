@@ -2,14 +2,11 @@
 
 This document summarizes the changes from the previous release, "Stawamus" (2605), to "Mamquam", and the steps to migrate existing projects.
 
-"Mamquam" is a development snapshot on the way to version 1.0, released as a pre-release mainly for advanced users.
-The APIs and configurations described here might change before 1.0.
-
 For details of each feature, see the documentation of the current version:
 
 - [Scripting](https://slowproj.github.io/slowdash/Scripting.html): how to write SlowTask scripts (replaces the former Controls Script)
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh.html): the SlowMesh and SlowTask mechanisms
-- [Panels](https://slowproj.github.io/slowdash/Panels.html): HTML form panels
+- [Panels](https://slowproj.github.io/slowdash/Panels.html#html_form): HTML form panels
 
 
 # Overview
@@ -41,7 +38,21 @@ SlowDash consistently requires a Python version that has not reached its end of 
 The default Python of Ubuntu 22.04 is 3.10, and that of RHEL 9 and its derivatives is 3.9; on these systems, a newer Python must be installed.
 
 #### Updating
-Update SlowDash with `make update`:
+There are several changes from Stawamus to Mamquam that break backward compatibility.
+For the update, it is safer to rename and keep the existing SlowDash, and then make a new installation.
+If problems occur, you can switch the SlowDash version to use just by running `source PATH/TO/SLOWDASH_TO_USE/bin/slowdash-bashrc`.
+In the renamed existing SlowDash, run `make` again to update the installation paths (otherwise, the settings of the old version keep pointing to the new installation).
+```console
+$ cd PATH/TO/SLOWDASH/..
+$ mv slowdash slowdash_Stawamus
+$ (cd slowdash_Stawamus && make && cd ..)    # keep the old version executable
+$ git clone https://github.com/slowproj/slowdash
+$ cd slowdash
+$ make
+$ source bin/slowdash-bashrc
+```
+
+To update the existing SlowDash instead, run `make update` as in the usual update procedure:
 ```console
 $ cd PATH/TO/SLOWDASH
 $ make update
@@ -50,7 +61,7 @@ If you run `git pull` manually, always add `--recurse-submodules` (`git pull --r
 Forgetting this mixes sources of different versions, which makes it very difficult to find the cause of problems.
 
 `make` checks the Python version and stops with an error if it is older than 3.11.
-If the system Python is too old, install a newer one using pyenv etc. (see the Related Tools section of the documentation).
+If the system Python is too old, install a newer one using pyenv etc. (see the [Related Tools section](https://slowproj.github.io/slowdash/RelatedTools_JP.html) of the documentation).
 If a venv created with an older Python causes problems, delete the `venv` directory and run `make` again.
 
 The `slowdash` command is now a command in `PATH`, not an alias.
@@ -275,7 +286,6 @@ Use it by prefixing the task name with `@toolbox/` in the task configuration (e.
 #### Documentation
 - [Scripting](https://slowproj.github.io/slowdash/Scripting.html) (replaces Controls Script, including how to use SlowMesh)
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh.html)
-- Data-Centric Controls, Related Tools, etc.
 
 
 # Known Limitations
