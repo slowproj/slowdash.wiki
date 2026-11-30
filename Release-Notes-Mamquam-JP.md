@@ -8,7 +8,7 @@
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh_JP.html): SlowMesh と SlowTask の仕組み
 - [Panels](https://slowproj.github.io/slowdash/Panels.html#html-form): HTML フォームパネル
 
-Stawamus に戻れるようにするために，2026年11月29日時点での最新の Stawamus に `261129` のタグがつけてあり，また，そこから `stawamus` ブランチが分岐しています．
+Stawamus に戻れるようにするために，Mamquam マージ直前の Stawamus に `261129` のタグがつけてあり，また，そこから `stawamus` ブランチが分岐しています．
 
 # 概要
 
