@@ -6,7 +6,7 @@ For details of each feature, see the documentation of the current version:
 
 - [Scripting](https://slowproj.github.io/slowdash/Scripting.html): how to write SlowTask scripts (replaces the former Controls Script)
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh.html): the SlowMesh and SlowTask mechanisms
-- [Panels](https://slowproj.github.io/slowdash/Panels.html#html_form): HTML form panels
+- [Panels](https://slowproj.github.io/slowdash/Panels.html#html-form): HTML form panels
 
 
 # Overview
