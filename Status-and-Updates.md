@@ -39,7 +39,7 @@
 
 ## Updates
 
-#### 2026-11-29 "Mamquam": process-based SlowTasks on SlowMesh
+#### 2026-11-30 "Mamquam": process-based SlowTasks on SlowMesh
 [Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam) ([Japanese](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam-JP))
 
 - SlowTasks are now executed as a process
