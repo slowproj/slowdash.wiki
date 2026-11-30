@@ -8,7 +8,7 @@ For details of each feature, see the documentation of the current version:
 - [SlowMesh](https://slowproj.github.io/slowdash/Mesh.html): the SlowMesh and SlowTask mechanisms
 - [Panels](https://slowproj.github.io/slowdash/Panels.html#html-form): HTML form panels
 
-To keep using the old version, the latest Stawamus (as of 29 Nov 2026) is tagged as `261129` and branched to `stawamus`.
+To be able to use the old version, the latest Stawamus before merging Mamquam is tagged as `261129`, and the `stawamus` branch is created from that point.
 
 # Overview
 
