@@ -36,6 +36,8 @@
 - Be careful how resampling affects the visualization:
   - The time-series projection histograms accumulate the data points after resampling. This can be avoided by setting the resampling threshold to a very large value (i.e., disabling resampling).
   - The time-series scatter plots become incorrect if two time-series data points are not aligned. If data points are not aligned, set the resampling threshold to zero (always apply resampling).
+- Since Mamquam (SSE streaming), opening SlowDash pages of the same server in many tabs (about six or more) might fail with "No Server Response", due to the browser's limit on simultaneous HTTP/1.1 connections.
+  - This can be avoided by connecting browsers over HTTP/2 (which requires HTTPS), through a reverse proxy for example. See the [Mamquam Release Notes](https://github.com/slowproj/slowdash/wiki/Release-Notes-Mamquam#5-reverse-proxy).
 
 ## Updates
 

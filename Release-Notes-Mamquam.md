@@ -28,6 +28,9 @@ The biggest change is the execution model of SlowTasks.
 Because of these changes, **existing SlowTask scripts and HTML forms might need modifications**.
 Go through the "Migration Steps" below from the top.
 
+Also, as data streaming to browsers now uses SSE, opening the same SlowDash page in multiple tabs might hit the browser's limit on simultaneous connections, showing messages such as "No Server Response".
+This can be avoided by connecting browsers over HTTP/2, through a reverse proxy for example (see "5. Reverse Proxy").
+
 
 # Migration Steps
 
@@ -233,6 +236,15 @@ If you use a reverse proxy, review its configuration, referring to the examples 
 - The long timeouts for long polling (such as `proxy_read_timeout 8640000s`) are no longer necessary.
 - The WebSocket Upgrade settings are necessary only if SlowMQ is exposed through the proxy.
 
+#### Browser limit on simultaneous connections
+With SSE, each browser tab displaying SlowDash keeps one connection to the server open all the time.
+Over HTTP/1.1, browsers limit the number of simultaneous connections to the same server to about six, so opening the same SlowDash page in multiple tabs can hit this limit, and the page fails to connect, showing messages such as "No Server Response".
+
+This can be avoided by connecting browsers over HTTP/2, through a reverse proxy for example.
+HTTP/2 handles multiple requests simultaneously over a single connection, so this limit does not apply.
+The examples in `ExampleProjects/ReverseProxy` (Nginx and Apache) have HTTP/2 enabled.
+Note that browsers use HTTP/2 only over HTTPS, so HTTPS must be configured on the proxy.
+
 
 ## 6. Web API
 If you use the Web API directly (external clients, user modules overriding APIs, etc.), note that the URLs related to contents have changed.
@@ -291,3 +303,4 @@ Use it by prefixing the task name with `@toolbox/` in the task configuration (e.
 
 # Known Limitations
 - For remote tasks, cleanup on an abnormal termination of SlowDash is not complete if the server runs on macOS, and remote tasks cannot be used on native Windows.
+- When connecting directly over HTTP/1.1, opening SlowDash pages of the same server in many (about six or more) tabs fails to connect, due to the browser's limit on simultaneous connections. This can be avoided by using a reverse proxy with HTTP/2 (see "5. Reverse Proxy").
